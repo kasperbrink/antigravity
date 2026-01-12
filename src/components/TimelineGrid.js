@@ -1,8 +1,9 @@
 import { store } from '../state.js';
 
 export class TimelineGrid {
-    constructor(containerId) {
+    constructor(containerId, onTaskClick) {
         this.container = document.getElementById(containerId);
+        this.onTaskClick = onTaskClick;
     }
 
     render(state) {
@@ -48,6 +49,16 @@ export class TimelineGrid {
             taskEl.style.left = `${offset}px`;
             taskEl.style.width = `${width}px`;
             taskEl.style.top = `${10 + (rowIndex * 40)}px`; // 40px row height
+
+            if (task.color) {
+                taskEl.style.backgroundColor = task.color;
+            }
+            taskEl.style.cursor = 'pointer';
+
+            taskEl.addEventListener('click', (e) => {
+                e.stopPropagation(); // prevent other clicks
+                if (this.onTaskClick) this.onTaskClick(task);
+            });
 
             this.container.appendChild(taskEl);
         });

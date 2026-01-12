@@ -24,9 +24,10 @@ function updateResolutionButtons(activeRes) {
 }
 
 // Initialize Components
+// Initialize Components
 const header = new TimelineHeader('timeline-header');
-const grid = new TimelineGrid('timeline-grid');
 const taskForm = new TaskForm('task-modal', 'task-form', 'add-task-btn', 'cancel-task-btn');
+const grid = new TimelineGrid('timeline-grid', (task) => taskForm.openForEdit(task));
 
 // Subscribe to state changes
 store.subscribe((state) => {

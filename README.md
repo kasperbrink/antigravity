@@ -9,7 +9,7 @@ A lightweight, web-based timeline visualization tool designed to help you organi
   - **Day View**: High-detail view for daily tracking.
   - **Week View**: Broader overview of your weekly schedule.
   - **Month View**: Long-term perspective for monthly planning.
-- **Task Management**: Easily add new tasks with custom names, start dates, and end dates.
+- **Task Management**: Easily add new tasks with custom names, dates, and **colors**.
 - **Data Persistence**: Your tasks are automatically saved to your browser's Local Storage, ensuring your data is safe even after you close or refresh the page.
 - **Synchronized Scrolling**: The timeline header stays perfectly aligned with your tasks as you scroll through time.
 
@@ -27,14 +27,18 @@ Click the buttons in the top-left "resolution switcher" to change the time scale
 - **Week**: groups days into weeks (shows week numbers).
 - **Month**: aggregates time into months.
 
-### 3. Adding a Task
+### 3. Adding and Editing Tasks
 1. Click the **Add Task** button in the top right corner.
 2. A modal will appear. Enter the:
    - **Task Name**: Description of the task.
-   - **Start Date**: When the task begins.
-   - **End Date**: When the task finishes.
+   - **Start & End Date**: Duration of the task.
+   - **Color**: Pick a color to categorize your task.
 3. Click **Save Task**.
-4. The task will immediately appear on the timeline grid.
+
+**To Edit or Delete a Task:**
+1. Click on any existing task bar in the timeline.
+2. The form will open with the task's details.
+3. Make changes and click **Save Task**, or click the **Delete** button to remove it.
 
 ## Setup & Running
 

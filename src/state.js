@@ -62,6 +62,20 @@ export class Store {
         this.notify();
     }
 
+    updateTask(updatedTask) {
+        const index = this.state.tasks.findIndex(t => t.id === Number(updatedTask.id));
+        if (index !== -1) {
+            this.state.tasks[index] = {
+                ...this.state.tasks[index],
+                ...updatedTask,
+                start: new Date(updatedTask.start),
+                end: new Date(updatedTask.end)
+            };
+            this.saveTasks();
+            this.notify();
+        }
+    }
+
     deleteTask(id) {
         this.state.tasks = this.state.tasks.filter(t => t.id !== id);
         this.saveTasks();
